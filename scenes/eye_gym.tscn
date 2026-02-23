@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bsgdam2ujrfwf"]
+
+[ext_resource type="PackedScene" uid="uid://bmwj6ak1qftvh" path="res://scenes/eye.tscn" id="1_ha2g2"]
+[ext_resource type="Script" uid="uid://cu2x1fk5qup1b" path="res://scripts/servo_tester.gd" id="2_dcpw5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dcpw5"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_kam5w"]
+sky_material = SubResource("ProceduralSkyMaterial_dcpw5")
+
+[sub_resource type="Environment" id="Environment_re87y"]
+background_mode = 2
+sky = SubResource("Sky_kam5w")
+tonemap_mode = 2
+
+[node name="Node3D" type="Node3D" unique_id=1020227241]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1545260528]
+environment = SubResource("Environment_re87y")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2099846050]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="eye" parent="." unique_id=1834215751 instance=ExtResource("1_ha2g2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.406)
+
+[node name="servo_tester" type="Node" parent="." unique_id=1482695967 node_paths=PackedStringArray("servos")]
+script = ExtResource("2_dcpw5")
+servos = [NodePath("../eye/controller/eye_ud"), NodePath("../eye/controller/eye_lr"), NodePath("../eye/controller/eye_roll"), NodePath("../eye/controller/lid_bottom"), NodePath("../eye/controller/lid_top")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=465160107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4327948)
+
+[editable path="eye"]

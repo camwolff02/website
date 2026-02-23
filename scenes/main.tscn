@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://c5tukn06hkye5"]
+
+[ext_resource type="Script" uid="uid://rmdr25n1f3ak" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bmwj6ak1qftvh" path="res://scenes/eye.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://d2egec3wlgjf1" path="res://assets/skinwall.blend" id="3_sugp2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 0.23
+sky = SubResource("Sky_0xm2m")
+tonemap_mode = 2
+
+[node name="Main" type="Node3D" unique_id=1067863577]
+script = ExtResource("1_0wfyh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1391929814]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=349751403]
+transform = Transform3D(-0.40843594, -0.72327995, 0.55681837, 0.83514035, -0.04990217, 0.54776937, -0.36840397, 0.6887498, 0.6244219, 4.4636526, 6.2266855, -0.04859817)
+light_energy = 0.3
+light_angular_distance = 28.33
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1340389597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+projection = 1
+size = 5.541705
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=417839627]
+
+[node name="eyeballs" type="Node" parent="." unique_id=1120051297]
+
+[node name="eyeball" parent="eyeballs" unique_id=1834215751 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 3.4749742, 1.9400945, 0)
+
+[node name="eyeball2" parent="eyeballs" unique_id=215937562 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 1.6700075, -1.949691, 0)
+
+[node name="eyeball3" parent="eyeballs" unique_id=1754973830 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 2.0063636, 1.0424509, 0)
+
+[node name="eyeball4" parent="eyeballs" unique_id=992597132 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.7429223, 2.1137362, 0)
+
+[node name="eyeball5" parent="eyeballs" unique_id=1666076966 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.4467417, -1.2489657, 0)
+
+[node name="eyeball6" parent="eyeballs" unique_id=918702013 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -2.3722925, -0.63684344, 0)
+
+[node name="eyeball7" parent="eyeballs" unique_id=1574297815 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -3.8067026, 1.4585211, 0)
+
+[node name="eyeball8" parent="eyeballs" unique_id=1825778461 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+
+[node name="eyeball9" parent="eyeballs" unique_id=762881885 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 4.1807623, -0.7852342, 0)
+
+[node name="eyeball10" parent="eyeballs" unique_id=2511918 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -4.0565214, -1.2447138, 0)
+
+[node name="Label" type="Label" parent="." unique_id=1836316288]
+offset_left = 585.0
+offset_top = 28.0
+offset_right = 885.0
+offset_bottom = 113.0
+theme_override_font_sizes/font_size = 32
+text = "Cameron's Website
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="skinwall" parent="." unique_id=292310088 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, 0.064330615, -0.02339071, -0.10416198)
+
+[node name="skinwall2" parent="." unique_id=1870283869 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, -5.5001426, -0.023390958, -0.10416198)
+
+[node name="skinwall7" parent="." unique_id=499251935 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, -5.5001426, -2.808478, -0.10416198)
+
+[node name="skinwall8" parent="." unique_id=1296670760 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, -2.7150555, -2.8084779, -0.10416198)
+
+[node name="skinwall9" parent="." unique_id=2033563441 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, 0.07003164, -2.8084776, -0.10416198)
+
+[node name="skinwall10" parent="." unique_id=1009181452 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, 2.8551188, -2.8084774, -0.10416198)
+
+[node name="skinwall11" parent="." unique_id=1665655353 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, 2.8551185, -0.023390293, -0.10416198)
+
+[node name="skinwall12" parent="." unique_id=474532291 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, 2.8551183, 2.7616968, -0.10416198)
+
+[node name="skinwall13" parent="." unique_id=7917231 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, 5.6402054, 2.761697, -0.10416198)
+
+[node name="skinwall14" parent="." unique_id=1724965926 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, 5.6402054, -0.023390055, -0.10416198)
+
+[node name="skinwall15" parent="." unique_id=984100999 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, 5.6402054, -2.8084772, -0.10416198)
+
+[node name="skinwall3" parent="." unique_id=1641332364 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, -2.7150552, -0.02339083, -0.10416198)
+
+[node name="skinwall4" parent="." unique_id=827781724 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, -2.7150555, 2.7680445, -0.10416198)
+
+[node name="skinwall6" parent="." unique_id=2090192320 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, -5.5001426, 2.7680442, -0.10416198)
+
+[node name="skinwall5" parent="." unique_id=2031437968 instance=ExtResource("3_sugp2")]
+transform = Transform3D(-6.0870016e-09, -0.13925436, 0, 0.13925436, -6.0870016e-09, 0, 0, 0, 0.13925436, 0.07003164, 2.7680447, -0.10416198)

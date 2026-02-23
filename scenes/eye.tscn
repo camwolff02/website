@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bmwj6ak1qftvh"]
+
+[ext_resource type="PackedScene" uid="uid://c63rsute366vg" path="res://assets/eye.blend" id="1_xbsf0"]
+[ext_resource type="Script" uid="uid://bhqbgvax5blqd" path="res://scripts/look.gd" id="2_60o0r"]
+[ext_resource type="Script" uid="uid://de2ktmtxaw1qx" path="res://scripts/eye_controller.gd" id="2_e6m2j"]
+[ext_resource type="Script" uid="uid://bw540gjlpkqtu" path="res://scripts/servo.gd" id="4_hrmh8"]
+
+[node name="eye" unique_id=1834215751 instance=ExtResource("1_xbsf0")]
+
+[node name="Bone" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1841100527) index="0" unique_id=225837778]
+script = ExtResource("2_60o0r")
+
+[node name="eyeball" parent="Armature/Skeleton3D/Bone" index="0" unique_id=1487705749]
+transform = Transform3D(0.99999994, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000002, 3.6733478e-09, 2.0861252e-08, 7.2312617e-10)
+
+[node name="controller" type="Node" parent="." index="1" unique_id=30430831 node_paths=PackedStringArray("eye_ud", "eye_lr")]
+script = ExtResource("2_e6m2j")
+eye_ud = NodePath("eye_ud")
+eye_lr = NodePath("eye_lr")
+
+[node name="eye_ud" type="Node" parent="controller" index="0" unique_id=594091112 node_paths=PackedStringArray("joint")]
+script = ExtResource("4_hrmh8")
+joint = NodePath("../../Armature/Skeleton3D/Bone")
+axis = Vector3(1, 0, 0)
+axis_min = -90.0
+axis_max = 90.0
+
+[node name="eye_lr" type="Node" parent="controller" index="1" unique_id=758753253 node_paths=PackedStringArray("joint")]
+script = ExtResource("4_hrmh8")
+joint = NodePath("../../Armature/Skeleton3D/Bone")
+axis = Vector3(0, 1, 0)
+axis_min = -90.0
+axis_max = 90.0
+
+[node name="eye_roll" type="Node" parent="controller" index="2" unique_id=32924080 node_paths=PackedStringArray("joint")]
+script = ExtResource("4_hrmh8")
+joint = NodePath("../../Armature/Skeleton3D/Bone")
+axis = Vector3(0, 0, 1)
+
+[node name="lid_bottom" type="Node" parent="controller" index="3" unique_id=1931588172 node_paths=PackedStringArray("joint")]
+script = ExtResource("4_hrmh8")
+joint = NodePath("../../Armature/Skeleton3D/Bone_001")
+axis = Vector3(1, 0, 0)
+axis_min = 105.0
+axis_max = -160.0
+
+[node name="lid_top" type="Node" parent="controller" index="4" unique_id=1679108705 node_paths=PackedStringArray("joint")]
+script = ExtResource("4_hrmh8")
+joint = NodePath("../../Armature/Skeleton3D/Bone_002")
+axis = Vector3(1, 0, 0)
+axis_min = 15.0
+axis_max = -60.0
+
+[node name="behaviors" type="Node" parent="." index="2" unique_id=351004605]
+
+[node name="look" type="Node" parent="behaviors" index="0" unique_id=1818740009]
+
+[node name="blink" type="Node" parent="behaviors" index="1" unique_id=2040563471]
+
+[node name="tild_eyelids" type="Node" parent="behaviors/blink" index="0" unique_id=930133288]
