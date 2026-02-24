@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d2hivn4g60kk6"]
+
+[ext_resource type="Script" uid="uid://dgi1n4dx4igt1" path="res://scripts/types/test.gd" id="1_cjnlp"]
+[ext_resource type="Script" uid="uid://c3ip0mx62t3xo" path="res://components/show/scripts/behavior_component.gd" id="2_v5vy2"]
+[ext_resource type="Script" uid="uid://dq1qrek2uculv" path="res://scripts/behavior_library/alive_show.gd" id="3_qq2k3"]
+[ext_resource type="Script" uid="uid://b1c2y6u8gx521" path="res://scripts/behavior_library/gaze_at_show.gd" id="4_aapx0"]
+[ext_resource type="Script" uid="uid://64v1ojh80k0w" path="res://scripts/behavior_library/emotion_show.gd" id="5_f5umi"]
+
+[node name="Node3D" type="Node3D" unique_id=1514263663]
+script = ExtResource("1_cjnlp")
+
+[node name="Show" type="Node" parent="." unique_id=898210773 node_paths=PackedStringArray("layers")]
+script = ExtResource("2_v5vy2")
+layers = [NodePath("L0"), NodePath("L1"), NodePath("L2")]
+
+[node name="L0" type="Node" parent="Show" unique_id=852425389]
+script = ExtResource("3_qq2k3")
+
+[node name="L1" type="Node" parent="Show" unique_id=75577919]
+script = ExtResource("4_aapx0")
+
+[node name="L2" type="Node" parent="Show" unique_id=1919087887]
+script = ExtResource("5_f5umi")

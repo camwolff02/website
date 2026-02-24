@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5tukn06hkye5"]
 
 [ext_resource type="Script" uid="uid://rmdr25n1f3ak" path="res://scripts/main.gd" id="1_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://bmwj6ak1qftvh" path="res://scenes/eye.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bmwj6ak1qftvh" path="res://scenes/agents/eye.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://d2egec3wlgjf1" path="res://assets/skinwall.blend" id="3_sugp2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
@@ -26,7 +26,8 @@ environment = SubResource("Environment_h2yge")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=349751403]
 transform = Transform3D(-0.40843594, -0.72327995, 0.55681837, 0.83514035, -0.04990217, 0.54776937, -0.36840397, 0.6887498, 0.6244219, 4.4636526, 6.2266855, -0.04859817)
-light_energy = 0.3
+light_energy = 0.1
+light_indirect_energy = 11.515
 light_angular_distance = 28.33
 shadow_enabled = true
 

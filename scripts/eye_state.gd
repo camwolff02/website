@@ -18,8 +18,9 @@ func _init(
 	self.eye_roll = roll
 	self.eyelid_top = top
 	self.eyelid_bottom = bottom
+
 	
-func zero() -> EyeState:
+static func zero() -> EyeState:
 	return EyeState.new()
 	
 # TODO figure out how to get real generics
